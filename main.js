@@ -359,20 +359,45 @@
     const idx = NAV_ORDER.findIndex(p => p.split('/').pop() === currentPage);
     if (idx === -1) return;
 
-    let startX = 0, startY = 0;
+    // Swipe must be deliberate: long, mostly horizontal, reasonably quick,
+    // single-finger, and not started on something that scrolls/handles
+    // horizontal gestures itself (nav pill bar, tables, inputs, etc).
+    const MIN_DIST  = Math.max(120, window.innerWidth * 0.35); // px
+    const MAX_TIME  = 700;  // ms
+    const RATIO     = 2.5;  // |dx| must be at least 2.5x |dy|
+
+    let startX = 0, startY = 0, startT = 0, ignore = false;
+
+    function startsInHorizontalScroller(el) {
+      while (el && el !== document.body && el.nodeType === 1) {
+        if (el.matches('nav, .page-nav, #site-nav, input, textarea, select, .skill-tag, #site-search-results')) return true;
+        if (el.scrollWidth > el.clientWidth + 1) {
+          const ox = getComputedStyle(el).overflowX;
+          if (ox === 'auto' || ox === 'scroll') return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
 
     document.addEventListener('touchstart', (e) => {
+      ignore = e.touches.length > 1 || startsInHorizontalScroller(e.target);
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
+      startT = Date.now();
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
+      if (ignore) return;
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) < 60 || Math.abs(dy) > 30) return;
+      if (Math.abs(dx) < MIN_DIST) return;
+      if (Math.abs(dx) < Math.abs(dy) * RATIO) return;
+      if (Date.now() - startT > MAX_TIME) return;
 
-      // Ignore swipe if started on a skill-tag (tap-to-reveal handles those)
-      if (e.target.closest && e.target.closest('.skill-tag')) return;
+      // Don't navigate if the person was dragging to select text
+      const sel = window.getSelection && window.getSelection();
+      if (sel && sel.toString().length > 0) return;
 
       if (dx < 0 && idx < NAV_ORDER.length - 1) {
         location.href = resolveHref(NAV_ORDER[idx + 1]);
