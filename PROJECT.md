@@ -33,7 +33,7 @@ client-side, persisted in `localStorage`.
 ├── main.js                 ← shared interactivity/behavior (see §5)
 ├── style.css                ← all styles, single file (see §6)
 ├── icons/                    ← image assets (favicon, home/moon/sun/QR/etc.) — not covered by this .md's edits, keep as-is at root
-├── SEIF JOUL RESUME.pdf        ← CV download, stays at root
+├── _SEIF_JOUL_RESUME.pdf        ← CV download, stays at root
 ├── data/
 │   ├── content.json            ← English site copy (source of truth shape)
 │   ├── content.ar.json         ← Arabic translation (add when ready)
