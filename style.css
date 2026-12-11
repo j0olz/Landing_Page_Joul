@@ -1534,21 +1534,6 @@ header::before {
   opacity: 0.3;
 }
 
-/* --- Cat 5.1: Disable text selection on key content --- */
-.timeline-content p,
-.timeline-body li,
-.project-card p,
-.personal-card p,
-.skill-category,
-.edu-block,
-.edu-achievements,
-.edu-degree-name,
-.who-body,
-#who-body {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
 /* Prevent image save via drag */
 img {
   -webkit-user-drag: none;

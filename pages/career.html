@@ -124,6 +124,16 @@
             `Period: ${job.dateRange} (${job.duration})`,
             `Location: ${job.location}`,
           ];
+          if (job.roles && job.roles.length) {
+            job.roles.forEach(r => {
+              lines.push('', `${r.title} (${r.dateRange})`);
+              (r.overview || []).forEach(l => lines.push(`  • ${l}`));
+            });
+          }
+          if (job.overview && job.overview.length) {
+            lines.push('', 'Overview:');
+            job.overview.forEach(l => lines.push(`  • ${l}`));
+          }
           if (job.achievements && job.achievements.length) {
             lines.push('', 'Key Achievements:');
             job.achievements.forEach(a => lines.push(`  • ${a}`));

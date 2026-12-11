@@ -316,13 +316,10 @@
 
   /* ------------------------------------------
      CONTENT PROTECTION
-     Blocks right-click on the whole page and
-     prevents image drag-save.
+     Prevents image drag-save only. Text selection
+     and right-click are intentionally allowed.
   ------------------------------------------ */
   function initContentProtection() {
-    // Block right-click everywhere
-    document.addEventListener('contextmenu', e => e.preventDefault());
-
     // Block drag on all images
     document.addEventListener('dragstart', e => {
       if (e.target.tagName === 'IMG') e.preventDefault();
